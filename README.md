@@ -184,3 +184,36 @@ I also learned that some property listings may not contain all the information, 
 The program is running successfully. I tested five different property listings and received valid Property objects for all of them.
 
 I also verified that 3 crore 20 lakh was converted into NPR 32,000,000 and that a listing without a price returned None.
+
+
+## Level 6: Function Calling
+
+### Objective
+Learn how Gemini can call Python functions to perform specific tasks and use their results to generate answers.
+
+### What I implemented
+- Created a `convert_area()` function to convert between aana, ropani, square feet, and square meters.
+- Created a `search_properties()` function to search sample properties by location and maximum price.
+- Declared both functions as tools using function declarations.
+- Connected the declared functions to their actual Python implementations.
+- Detected function calls from Gemini's interaction steps.
+- Executed the requested Python functions and sent their results back to Gemini.
+- Handled multiple function calls in a single request.
+
+### What I learned
+- What function calling is and how it works.
+- How to declare tools for Gemini.
+- How to execute Python functions based on Gemini's arguments.
+- How to send function results back to Gemini.
+- How Gemini uses function results to generate its final response.
+
+### Testing
+
+1. Converted 2 ropani into 10,952 square feet.
+2. Converted 3 aana into 1,026.75 square feet.
+3. Converted both measurements in one request and calculated the total as 11,978.75 square feet.
+4. Searched for properties in Bhaisepati below NPR 35,000,000 and received a matching property priced at NPR 32,000,000.
+5. Tested a normal greeting and confirmed that no function call was required.
+
+### Result
+Successfully implemented function calling with two Python functions. Gemini can request functions, receive their results, and use those results to answer property-related questions.
