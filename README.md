@@ -280,3 +280,44 @@ I used a room photograph (`room.jpg`) and converted it into Base64 format before
 **What I learned:** Gemini can understand images along with text instructions. This is an example of multimodal AI.
 
 
+## Level 9: Conversation History and Token Usage
+
+In this level, I created `09_history.py` to manage conversation history using Python and Gemini.
+
+### Features
+- Maintains conversation history in Python.
+- Uses `store=False` to send the complete conversation history with each request.
+- Saves conversations as JSON files inside the `chats/` folder.
+- Resumes previous conversations using the `--resume` argument.
+- Tracks input, output, and total tokens for every interaction.
+- Supports `/reset` to clear conversation history.
+
+### Ten-Turn Input Token Experiment
+
+I tested the chatbot with ten different questions and recorded the input token usage.
+
+| Turn | Input Tokens |
+|---|---:|
+| 1 | 2 |
+| 2 | 17 |
+| 3 | 342 |
+| 4 | 765 |
+| 5 | 1,164 |
+| 6 | 1,624 |
+| 7 | 2,107 |
+| 8 | 2,561 |
+| 9 | 3,062 |
+| 10 | 3,650 |
+
+### Observation
+
+The input token count increases with each turn because the complete conversation history is sent to Gemini with every request. Longer conversations require more input tokens.
+
+### Testing
+
+- Tested conversation memory across multiple turns.
+- Verified that conversation history was saved in JSON format.
+- Tested resuming a previously saved conversation.
+- Verified input, output, and total token usage.
+
+
