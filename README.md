@@ -253,3 +253,30 @@ The normal Gemini request successfully answered the question "Who is the founder
 The Google Search request could not complete because of the quota error, so no grounded answer or source citations were returned. The arithmetic test could not run because the search request failed first.
 
 The error was handled successfully using a try-except block. The Google Search implementation is preserved for testing again when API access is available.
+
+
+## Level 8: Image Understanding
+
+In this level, I learned how to send an image to Gemini along with a text instruction and get a response based on the image.
+
+I used a room photograph (`room.jpg`) and converted it into Base64 format before sending it to Gemini.
+
+**What I implemented:**
+- Read an image file in binary mode.
+- Converted image data into Base64 using Python.
+- Sent image and text input together to Gemini.
+- Generated a property-listing description of the room.
+- Used Pydantic to define and validate the structured JSON response.
+
+**Structured output fields:**
+- `room_type`: Type of room.
+- `main_features`: List of visible features.
+- `suggested_caption`: Property listing caption.
+
+**Testing:** Successfully tested the image description and structured JSON response using `08_image.py`.
+
+**Files:** `08_image.py`, `room.jpg`
+
+**What I learned:** Gemini can understand images along with text instructions. This is an example of multimodal AI.
+
+
