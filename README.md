@@ -146,3 +146,41 @@ While checking the event types, the event labels appeared together with the gene
 ### Result
 
 The streaming chatbot is running successfully. I tested progressive responses, conversation memory, the reset command, and token usage. The chatbot also displays the interaction ID after each completed response.
+
+
+## Level 5: Structured Output
+
+File: `05_structured.py`
+
+### What I did
+
+In this level, I used Pydantic to define a structure for property information. I connected this structure with Gemini's structured output feature to extract property details in JSON format.
+
+I created a Property model containing title, location, bedrooms, price, land area, and property type.
+
+I also tested five different property listings written in different styles. I made the price field optional so that if a listing does not mention its price, the program returns None instead of inventing a value.
+
+I added validation error handling using Pydantic's ValidationError.
+
+### What I learned
+
+- How to create a data model using Pydantic.
+- How to use BaseModel to define the structure of data.
+- How to use Literal to restrict property types.
+- How to generate a JSON schema using model_json_schema().
+- How to use response_format for structured output.
+- How to validate JSON responses using model_validate_json().
+- How to make a field optional using None.
+- How to handle validation errors.
+
+### Problem I faced
+
+Initially, I got a NameError because I forgot to import the client from config.py. I fixed it by importing MODEL and client from config.py.
+
+I also learned that some property listings may not contain all the information, so I made the price field optional.
+
+### Result
+
+The program is running successfully. I tested five different property listings and received valid Property objects for all of them.
+
+I also verified that 3 crore 20 lakh was converted into NPR 32,000,000 and that a listing without a price returned None.
