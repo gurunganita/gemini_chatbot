@@ -115,3 +115,34 @@ During the high-thinking test, the response was cut off when I used a small outp
 The property assistant is running successfully. It can answer property-related questions, ask for clarification, and politely decline unrelated questions. I also tested three versions of the system instruction and different generation settings.
 
 
+## Level 4: Streaming Responses
+
+File: `04_streaming.py`
+
+### What I did
+
+In this level, I implemented streaming responses using the Gemini Interactions API. Instead of waiting for the complete response, the chatbot displays text as it is generated.
+
+I also combined streaming with the Level 3 property assistant. The chatbot maintains conversation memory using `previous_interaction_id` and displays the interaction ID and token usage after every response.
+
+### What I learned
+
+- How to enable streaming using `stream=True`.
+- How to process streaming events using a for loop.
+- How to identify text using `step.delta` events.
+- How to display text immediately using `flush=True`.
+- How to get the interaction ID and token usage from `interaction.completed`.
+- How to combine streaming with conversation memory.
+- How to reset and exit a streaming chatbot.
+
+### Events observed
+
+During testing, I received events such as `interaction.created`, `interaction.status_update`, `step.start`, `step.delta`, `step.stop`, and `interaction.completed`.
+
+### Problem I faced
+
+While checking the event types, the event labels appeared together with the generated text in the terminal. I removed the temporary event-printing statement from the final code so that the response displays more clearly.
+
+### Result
+
+The streaming chatbot is running successfully. I tested progressive responses, conversation memory, the reset command, and token usage. The chatbot also displays the interaction ID after each completed response.
