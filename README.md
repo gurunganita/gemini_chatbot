@@ -321,3 +321,56 @@ The input token count increases with each turn because the complete conversation
 - Verified input, output, and total token usage.
 
 
+## Level 10: Complete Property Assistant
+
+For the final level, I combined the features from the previous levels into one terminal-based property assistant.
+
+### Features
+
+- Remembers previous messages using `previous_interaction_id`.
+- Uses a residential property assistant persona.
+- Streams normal responses from Gemini.
+- Converts land area between aana, ropani, square feet, and square meters.
+- Searches sample properties based on location and maximum price.
+- Tracks input, output, and total token usage.
+- Supports `/reset`, `/usage`, and `/quit` commands.
+- Handles errors without immediately closing the chatbot.
+
+### Tools
+
+**1. convert_area**
+
+Converts land area between different units.
+
+**2. search_properties**
+
+Searches sample property data using location and maximum price in NPR.
+
+### Conversation Handling
+
+I used stateful conversation history with `previous_interaction_id`. This allows Gemini to remember previous messages without manually sending the entire conversation history with every request.
+
+Normal questions use streaming responses. Requests that may require Python functions are routed to a non-streaming request with function calling. This approach avoids the streaming and function-calling issue encountered during implementation.
+
+### Testing
+
+I tested the assistant with a ten-turn conversation.
+
+| Test | Result |
+|---|---|
+| Normal property questions | Passed |
+| Rental agreement advice | Passed |
+| Convert 2 ropani to square meters | Passed |
+| Convert 5 aana to square feet | Passed |
+| Search properties in Kapan | Passed |
+| Follow-up about Kapan property | Passed |
+| Search properties in Bhaisepati | Passed |
+| Follow-up about Bhaisepati property | Passed |
+| Handle unrelated questions | Passed |
+| Maintain property assistant persona | Passed |
+| `/usage` command | Passed |
+| `/reset` command | Passed |
+| `/quit` command | Passed |
+
+The ten-turn test used 
+
