@@ -1,0 +1,138 @@
+Script started on 2026-12-14 00:13:09+05:45 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="85" LINES="9"]
+[?2004h]0;anita@anita-HP-Laptop-15-da3xxx: ~/gemini_chatbot[01;32manita@anita-HP-Laptop-15-da3xxx[00m:[01;34m~/gemini_chatbot[00m$ [7mpython 10_assistant.py[27mpython 10_assistant.py
+[?2004l
+Property Assistant
+Ask questions about buying, renting, or properties.
+Commands: /reset, /usage, /quit
+
+You: Hello! What can you help me with?
+
+Gemini: I can help you navigate the process of buying or renting a home. This includes guidance on property searching, home inspections, lease agreements, and basic budgeting. Are you currently looking to buy a new place or find a rental property?
+
+Token Usage:
+Input tokens: 138
+Output tokens: 46
+Turn total tokens: 574
+Session total tokens: 574
+
+You: What should I check before signing a rental agreement?
+
+Gemini: Before signing, carefully review the monthly rent amount, due dates, and any potential late fees. Check the lease duration, rules regarding pets, and the policies for breaking the agreement early. Finally, document the property's condition with photos to protect your security deposit.
+
+Token Usage:
+Input tokens: 586
+Output tokens: 53
+Turn total tokens: 1008
+Session total tokens: 1582
+
+You: Convert 2 ropani into square meters.
+
+Function called: convert_area
+Arguments: {'from_unit': 'ropani', 'to_unit': 'sq_m', 'value': 2}
+Function result: 1017.47
+
+Gemini: 2 ropani is equal to approximately 1,017.47 square meters.
+
+Token Usage:
+Input tokens: 2648
+Output tokens: 52
+Turn total tokens: 2838
+Session total tokens: 4420
+
+You: Convert 5 aana into square feet.
+
+Function called: convert_area
+Arguments: {'from_unit': 'aana', 'to_unit': 'sq_ft', 'value': 5}
+Function result: 1711.25
+
+Gemini: 5 aana is equal to approximately 1,711.25 square feet.
+
+Token Usage:
+Input tokens: 3060
+Output tokens: 52
+Turn total tokens: 3230
+Session total tokens: 7650
+
+You: Find properties in Kapan under NPR 20 million.
+
+Function called: search_properties
+Arguments: {'location': 'Kapan', 'max_price': 20000000}
+Function result: [{'title': 'House', 'location': 'Kapan', 'price_npr': 18000000, 'bedrooms': 3}]
+
+Gemini: I found one property matching your search: a 3-bedroom house in Kapan listed at NPR 18,000,000. Let me know if you would like more details about this option or need help comparing it to other listings!
+
+Token Usage:
+Input tokens: 3499
+Output tokens: 83
+Turn total tokens: 3715
+Session total tokens: 11365
+
+You: How many bedrooms does that property have?
+
+Gemini: That property has 3 bedrooms. Let me know if you would like to know anything else about it!
+
+Token Usage:
+Input tokens: 1704
+Output tokens: 21
+Turn total tokens: 1960
+Session total tokens: 13325
+
+You: Find properties in Bhaisepati under NPR 35 million.
+
+Function called: search_properties
+Arguments: {'location': 'Bhaisepati', 'max_price': 35000000}
+Function result: [{'title': 'House', 'location': 'Bhaisepati', 'price_npr': 32000000, 'bedrooms': 3}]
+
+Gemini: I found one property matching your criteria: a 3-bedroom house in Bhaisepati listed at NPR 32,000,000. Let me know if you would like to explore this option or search in another area.
+
+Token Usage:
+Input tokens: 4594
+Output tokens: 85
+Turn total tokens: 4815
+Session total tokens: 18140
+
+You: What is the price of that property?
+
+Gemini: That property in Bhaisepati is priced at NPR 32,000,000. Would you like help looking at other listings or checking further details?
+
+Token Usage:
+Input tokens: 2255
+Output tokens: 37
+Turn total tokens: 2593
+Session total tokens: 20733
+
+You: Explain quantum physics.
+
+Gemini: I can only help with property-related questions, such as buying, renting, and home searches. Let me know if you have any questions about finding or leasing a home!
+
+Token Usage:
+Input tokens: 2599
+Output tokens: 35
+Turn total tokens: 2879
+Session total tokens: 23612
+
+You: What should I inspect before renting a house?
+
+Gemini: Before renting a house, check all plumbing fixtures, electrical outlets, and appliances to ensure they work properly. Inspect the walls, floors, and windows for any existing damage or moisture. Finally, test the locks, security systems, and smoke detectors for your safety.
+
+Token Usage:
+Input tokens: 2890
+Output tokens: 52
+Turn total tokens: 3235
+Session total tokens: 26847
+
+You: /usage
+Session total tokens: 26847
+
+You: /reset/ 
+Conversation reset!
+
+You: /usage
+Session total tokens: 26847
+
+You: /quit
+Chat ended. Goodbye!
+[?2004h]0;anita@anita-HP-Laptop-15-da3xxx: ~/gemini_chatbot[01;32manita@anita-HP-Laptop-15-da3xxx[00m:[01;34m~/gemini_chatbot[00m$ exit
+[?2004lexit
+
+Script done on 2026-12-14 00:16:19+05:45 [COMMAND_EXIT_CODE="0"]
