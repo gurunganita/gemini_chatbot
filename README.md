@@ -217,3 +217,39 @@ Learn how Gemini can call Python functions to perform specific tasks and use the
 
 ### Result
 Successfully implemented function calling with two Python functions. Gemini can request functions, receive their results, and use those results to answer property-related questions.
+
+
+## Level 7: Google Search Grounding
+
+**File:** `07_search.py`
+
+### What I learned
+- How to send a request to Gemini with the built-in Google Search tool.
+- The difference between a normal Gemini response and a search-grounded response.
+- How to inspect interaction steps and extract URL citations.
+- How to handle API errors using Python exception handling.
+
+### What I implemented
+- Asked the same question twice: first without Google Search and then with Google Search.
+- Displayed the normal Gemini response.
+- Attempted to retrieve a grounded response and its sources.
+- Added error handling to display API errors without crashing the program.
+- Included a simple arithmetic test to check whether Google Search is needed.
+
+### Problem faced
+The normal Gemini request worked, but the Google Search request failed because of an API quota limitation.
+
+The exact error returned was:
+
+`RateLimitError: Error code: 429`
+
+`You exceeded your current quota, please check your plan and billing details.`
+
+The Google AI Studio dashboard showed that the project was on the Free Tier and had recorded both HTTP 429 (TooManyRequests) and HTTP 503 (ServiceUnavailable) errors.
+
+### Result
+The normal Gemini request successfully answered the question "Who is the founder of Python?" with Guido van Rossum as the answer.
+
+The Google Search request could not complete because of the quota error, so no grounded answer or source citations were returned. The arithmetic test could not run because the search request failed first.
+
+The error was handled successfully using a try-except block. The Google Search implementation is preserved for testing again when API access is available.
