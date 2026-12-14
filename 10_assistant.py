@@ -1,10 +1,7 @@
 import json
 from config import MODEL, client
 
-
-# ==========================================
 # 1. PROPERTY ASSISTANT INSTRUCTIONS
-# ==========================================
 
 SYSTEM_INSTRUCTION = """
 You are a helpful residential property assistant.
@@ -23,10 +20,7 @@ If someone asks about an unrelated topic, politely explain
 that you can only help with property-related questions.
 """
 
-
-# ==========================================
 # 2. AREA CONVERSION FUNCTION
-# ==========================================
 
 def convert_area(value, from_unit, to_unit):
 
@@ -46,10 +40,7 @@ def convert_area(value, from_unit, to_unit):
 
     return round(result, 2)
 
-
-# ==========================================
 # 3. SAMPLE PROPERTY DATA
-# ==========================================
 
 PROPERTIES = [
     {
@@ -114,11 +105,7 @@ PROPERTIES = [
     }
 ]
 
-
-# ==========================================
 # 4. PROPERTY SEARCH FUNCTION
-# ==========================================
-
 def search_properties(location, max_price):
 
     matches = [
@@ -130,9 +117,7 @@ def search_properties(location, max_price):
     return matches
 
 
-# ==========================================
 # 5. TOOL DECLARATIONS
-# ==========================================
 
 convert_area_tool = {
     "type": "function",
@@ -182,10 +167,7 @@ search_properties_tool = {
     }
 }
 
-
-# ==========================================
 # 6. MAP TOOL NAMES TO PYTHON FUNCTIONS
-# ==========================================
 
 FUNCTIONS = {
     "convert_area": convert_area,
@@ -197,13 +179,8 @@ TOOLS = [
     search_properties_tool
 ]
 
-
-# ==========================================
 # 7. TOKEN USAGE TRACKING
-# ==========================================
-
 session_tokens = 0
-
 
 def usage_value(usage, key):
 
@@ -242,10 +219,7 @@ def add_usage(*usages):
     print("Turn total tokens:", total_tokens)
     print("Session total tokens:", session_tokens)
 
-
-# ==========================================
 # 8. DETECT WHETHER TOOLS MAY BE REQUIRED
-# ==========================================
 
 def needs_tools(user_text):
 
@@ -268,15 +242,10 @@ def needs_tools(user_text):
     return any(keyword in text for keyword in tool_keywords)
 
 
-# ==========================================
 # 9. SEND MESSAGE AND HANDLE RESPONSES
-# ==========================================
-
 def send_turn(user_text, previous_id):
 
-    # ======================================
     # PATH 1: NORMAL QUESTIONS WITH STREAMING
-    # ======================================
 
     if not needs_tools(user_text):
 
@@ -322,9 +291,7 @@ def send_turn(user_text, previous_id):
 
         return final
 
-    # ======================================
     # PATH 2: REQUESTS THAT MAY NEED TOOLS
-    # ======================================
 
     request = {
         "model": MODEL,
@@ -398,11 +365,7 @@ def send_turn(user_text, previous_id):
 
     return final
 
-
-# ==========================================
 # 10. MAIN CHAT LOOP
-# ==========================================
-
 def main():
 
     previous_interaction_id = None
@@ -456,9 +419,7 @@ def main():
             print("You can continue the conversation.")
 
 
-# ==========================================
 # 11. PROGRAM ENTRY POINT
-# ==========================================
 
 if __name__ == "__main__":
     main()
