@@ -1,17 +1,10 @@
 from config import MODEL, client
 
 
-# ==========================================
 # 1. GET USER QUESTION
-# ==========================================
-
 question = input("Ask a question about current information: ")
 
-
-# ==========================================
 # 2. ASK GEMINI WITHOUT GOOGLE SEARCH
-# ==========================================
-
 print("\n========== WITHOUT GOOGLE SEARCH ==========")
 
 normal_interaction = client.interactions.create(
@@ -22,10 +15,7 @@ normal_interaction = client.interactions.create(
 print("\nGemini's answer:")
 print(normal_interaction.output_text)
 
-
-# ==========================================
 # 3. ASK THE SAME QUESTION WITH GOOGLE SEARCH
-# ==========================================
 
 print("\n========== WITH GOOGLE SEARCH ==========")
 
