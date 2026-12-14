@@ -236,6 +236,7 @@ while True:
             previous_interaction_id=first.id,
             input=function_results,
             tools=tools
+            # tools sdk a function property location find tool
         )
 
         print("\nGemini:", final.output_text)

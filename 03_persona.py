@@ -18,7 +18,9 @@ Do not make financial decisions on behalf of the user.
 If someone asks about an unrelated topic, politely explain
 that you can only help with property-related questions.
 """
-
+# prdefined context
+#vector database
+#make more tools
 print("Property Assistant")
 print("Type '/reset' to start a new conversation.")
 print("Type 'exit' to close the chatbot.\n")

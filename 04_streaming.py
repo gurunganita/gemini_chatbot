@@ -47,6 +47,10 @@ while True:
             "generation_config": {
                 "max_output_tokens": 2000,
                 "thinking_level": "high"
+                #respose quick unfivector database fetch to responseltered on 
+                #rag
+                # tool not limited a function, 
+                
             },
             "stream": True
         }
